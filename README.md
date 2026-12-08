@@ -382,18 +382,20 @@ For example, you can write an interactive component such as the following counte
 
 ```tsx
 // app/islands/counter.tsx
-import { useState } from 'hono/jsx'
+import { signal } from 'hono/jsx/signal'
 
 export default function Counter() {
-  const [count, setCount] = useState(0)
+  const count = signal(0)
   return (
     <div>
       <p>Count: {count}</p>
-      <button onClick={() => setCount(count + 1)}>Increment</button>
+      <button onClick={() => count.value++}>Increment</button>
     </div>
   )
 }
 ```
+
+Signals need Hono v5. With Hono v4, use `useState` from `hono/jsx`.
 
 When you load the component in a route file, it is rendered as Server-Side rendering and JavaScript is also sent to the client side.
 
