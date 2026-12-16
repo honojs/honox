@@ -53,14 +53,14 @@ git clone https://github.com/[your-username]/honox.git
 cd honox
 ```
 
-Use Node.js 24.11 or later in the Node.js 24 release line and Bun 1.3.5, as in CI. Install dependencies and the browser for the end-to-end tests:
+Use Bun 1.4.5, as in CI. Install dependencies and the browser for the end-to-end tests:
 
 ```bash
 bun install
-bunx playwright install chromium
+bunx --bun playwright install chromium
 ```
 
-Run the type check and test suites with `bun run test`.
+Run the type check and test suites with `bun run --bun test`.
 
 ## Style guides
 
@@ -77,8 +77,8 @@ Examples:
 
 ### Code Style
 
-We use [Vite+](https://viteplus.dev/) for linting, formatting, building the package, and running unit and integration tests. Run `bun run check` before submitting a pull request. Apply formatting and lint fixes with:
+We use [Vite+](https://viteplus.dev/) for linting, formatting, building the package, and running unit and integration tests. Run `bun run --bun check` before submitting a pull request. Apply formatting and lint fixes with:
 
 ```bash
-bun run check:fix
+bun run --bun check:fix
 ```

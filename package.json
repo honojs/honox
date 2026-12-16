@@ -3,6 +3,7 @@
   "version": "0.1.63",
   "type": "module",
   "scripts": {
+    "install:ci": "bun install --frozen-lockfile",
     "prepare": "vp pack",
     "test": "bun typecheck && bun test:unit && bun test:integration && bun test:e2e",
     "test:unit": "vp test --run ./src",
@@ -126,7 +127,7 @@
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000",
     "vite-plus": "1.11.0"
   },
-  "packageManager": "bun@1.2.20",
+  "packageManager": "bun@1.4.5",
   "engines": {
     "node": ">=18.14.1"
   },
