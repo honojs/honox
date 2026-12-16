@@ -117,6 +117,7 @@
     "@types/babel__generator": "7.27.0",
     "@types/babel__traverse": "7.28.0",
     "@types/node": "^20.19.0",
+    "esbuild": "^0.28.2",
     "happy-dom": "^20.0.10",
     "hono": "^4.10.3",
     "np": "^10.2.0",
