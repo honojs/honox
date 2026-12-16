@@ -10,7 +10,7 @@
     "types": [
       "node",
       "vite/client",
-      "vitest/globals"
+      "vite-plus/test/globals"
     ],
     "jsx": "react-jsx",
     "jsxImportSource": "hono/jsx",

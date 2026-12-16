@@ -1,7 +1,7 @@
 import { IMPORTING_ISLANDS_ID } from '../../constants.js'
 import { contextStorage } from '../context-storage.js'
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// oxlint-disable-next-line typescript/no-explicit-any
 export const HasIslands = ({ children }: { children: any }): any => {
   const c = contextStorage.getStore()
   if (!c) {
