@@ -211,8 +211,21 @@ export function islandComponents(options?: IslandComponentsOptions): Plugin {
   let root = ''
   let reactApiImportSource = options?.reactApiImportSource
   const islandDir = options?.islandDir ?? '/app/islands'
+  const islandGlob = {
+    name: `honox-island-dir:${islandDir}`,
+    transform(code: string, id: string) {
+      if (options?.islandDir && /[\\/]honox[\\/_].*client/.test(id)) {
+        return {
+          code: code.replaceAll('/app/islands/**/*.tsx', `${islandDir}/**/*.tsx`),
+          map: null,
+        }
+      }
+    },
+  }
   return {
     name: 'transform-island-components',
+    config: () => ({ optimizeDeps: { rolldownOptions: { plugins: [islandGlob] } } }),
+    transform: islandGlob.transform,
     configResolved: async (config) => {
       root = config.root
 
