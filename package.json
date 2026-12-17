@@ -3,11 +3,10 @@
   "version": "0.1.63",
   "type": "module",
   "scripts": {
-    "install:ci": "bun install --frozen-lockfile",
     "prepare": "vp pack",
-    "test": "bun typecheck && bun test:unit && bun test:integration && bun test:e2e",
+    "test": "pnpm run typecheck && pnpm run test:unit && pnpm run test:integration && pnpm run test:e2e",
     "test:unit": "vp test --run ./src",
-    "test:integration": "bun test:integration:api && bun test:integration:apps",
+    "test:integration": "pnpm run test:integration:api && pnpm run test:integration:apps",
     "test:integration:api": "vp test --run ./test-integration/api.test.ts",
     "test:integration:apps": "vp test --run -c ./test-integration/vitest.config.ts ./test-integration/apps.test.ts",
     "test:e2e": "playwright test -c ./test-e2e/playwright.config.ts ./test-e2e/e2e.test.ts",
@@ -20,7 +19,7 @@
     "lint:fix": "vp lint --fix src mocks test-integration test-e2e",
     "format": "vp fmt --check src mocks test-integration test-e2e",
     "format:fix": "vp fmt src mocks test-integration test-e2e",
-    "prerelease": "bun run test && bun run build",
+    "prerelease": "pnpm run test && pnpm run build",
     "release": "np --no-publish"
   },
   "files": [
@@ -46,6 +45,7 @@
     "./server/server": "./dist/server/server.js",
     "./server/utils/file": "./dist/server/utils/file.js",
     "./server/utils/path": "./dist/server/utils/path.js",
+    "./server/utils/warn": "./dist/server/utils/warn.js",
     "./server/with-defaults": "./dist/server/with-defaults.js",
     "./types": "./dist/types.js",
     "./vite": "./dist/vite/index.js",
@@ -106,9 +106,6 @@
     "jsonc-parser": "3.3.1",
     "precinct": "12.2.0"
   },
-  "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000"
-  },
   "peerDependencies": {
     "hono": ">=4.* || ^5.0.0-0"
   },
@@ -127,7 +124,7 @@
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000",
     "vite-plus": "1.11.0"
   },
-  "packageManager": "bun@1.4.5",
+  "packageManager": "pnpm@12.6.0",
   "engines": {
     "node": ">=18.14.1"
   },

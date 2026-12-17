@@ -53,14 +53,14 @@ git clone https://github.com/[your-username]/honox.git
 cd honox
 ```
 
-Use Bun 1.4.5, as in CI. Install dependencies and the browser for the end-to-end tests:
+Use Node.js and [pnpm](https://pnpm.io/), with the versions in `.tool-versions`. Install dependencies and the browser for the end-to-end tests:
 
 ```bash
-bun install
-bunx --bun playwright install chromium
+pnpm install --frozen-lockfile
+pnpm exec playwright install chromium
 ```
 
-Run the type check and test suites with `bun run --bun test`.
+Run the type check and test suites with `pnpm run test`.
 
 ## Style guides
 
@@ -77,8 +77,8 @@ Examples:
 
 ### Code Style
 
-We use [Vite+](https://viteplus.dev/) for linting, formatting, building the package, and running unit and integration tests. Run `bun run --bun check` before submitting a pull request. Apply formatting and lint fixes with:
+We use [Vite+](https://viteplus.dev/) for linting, formatting, building the package, and running unit and integration tests. Run `pnpm run check` before submitting a pull request. Apply formatting and lint fixes with:
 
 ```bash
-bun run --bun check:fix
+pnpm run check:fix
 ```
