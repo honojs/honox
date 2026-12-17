@@ -1,5 +1,14 @@
 import type { Manifest, ManifestChunk } from 'vite'
-import { warnOnce } from './warn.js'
+
+const warnedMessages = new Set<string>()
+
+const warnOnce = (message: string): void => {
+  if (warnedMessages.has(message)) {
+    return
+  }
+  warnedMessages.add(message)
+  console.warn(message)
+}
 
 export const getManifestEntry = (
   path: string,
