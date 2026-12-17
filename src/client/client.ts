@@ -15,7 +15,7 @@ import type {
 import { isTemplateElement } from './utils/dom.js'
 import { filterByPattern } from './utils/filter.js'
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// oxlint-disable-next-line typescript/no-explicit-any
 type FileCallback = () => Promise<Record<string, Promise<any>>>
 
 export type ClientOptions<E = Node> = {

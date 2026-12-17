@@ -3,21 +3,23 @@
   "version": "0.1.63",
   "type": "module",
   "scripts": {
-    "prepare": "tsdown",
-    "test": "bun typecheck && bun test:unit && bun test:integration && bun test:e2e",
-    "test:unit": "vitest --run ./src",
-    "test:integration": "bun test:integration:api && bun test:integration:apps",
-    "test:integration:api": "vitest --run ./test-integration/api.test.ts",
-    "test:integration:apps": "vitest --run -c ./test-integration/vitest.config.ts ./test-integration/apps.test.ts",
+    "prepare": "vp pack",
+    "test": "pnpm run typecheck && pnpm run test:unit && pnpm run test:integration && pnpm run test:e2e",
+    "test:unit": "vp test --run ./src",
+    "test:integration": "pnpm run test:integration:api && pnpm run test:integration:apps",
+    "test:integration:api": "vp test --run ./test-integration/api.test.ts",
+    "test:integration:apps": "vp test --run -c ./test-integration/vitest.config.ts ./test-integration/apps.test.ts",
     "test:e2e": "playwright test -c ./test-e2e/playwright.config.ts ./test-e2e/e2e.test.ts",
     "typecheck": "tsc --noEmit",
-    "build": "tsdown && publint",
-    "watch": "tsdown --watch",
-    "lint": "eslint src mocks test-integration test-e2e",
-    "lint:fix": "eslint src mocks test-integration test-e2e --fix",
-    "format": "prettier --check \"src/**/*.{js,ts}\" \"mocks/**/*.{js,ts}\" \"test-*/**/*.{js,ts}\"",
-    "format:fix": "prettier --write \"src/**/*.{js,ts}\" \"mocks/**/*.{js,ts}\" \"test-*/**/*.{js,ts}\"",
-    "prerelease": "bun run test && bun run build",
+    "build": "vp pack && publint",
+    "watch": "vp pack --watch",
+    "check": "vp check src mocks test-integration test-e2e",
+    "check:fix": "vp check --fix src mocks test-integration test-e2e",
+    "lint": "vp lint src mocks test-integration test-e2e",
+    "lint:fix": "vp lint --fix src mocks test-integration test-e2e",
+    "format": "vp fmt --check src mocks test-integration test-e2e",
+    "format:fix": "vp fmt src mocks test-integration test-e2e",
+    "prerelease": "pnpm run test && pnpm run build",
     "release": "np --no-publish"
   },
   "files": [
@@ -43,6 +45,7 @@
     "./server/server": "./dist/server/server.js",
     "./server/utils/file": "./dist/server/utils/file.js",
     "./server/utils/path": "./dist/server/utils/path.js",
+    "./server/utils/warn": "./dist/server/utils/warn.js",
     "./server/with-defaults": "./dist/server/with-defaults.js",
     "./types": "./dist/types.js",
     "./vite": "./dist/vite/index.js",
@@ -103,36 +106,25 @@
     "jsonc-parser": "3.3.1",
     "precinct": "12.2.0"
   },
-  "overrides": {
-    "@typescript-eslint/typescript-estree": "^8.19.0"
-  },
-  "resolutions": {
-    "@typescript-eslint/typescript-estree": "^8.19.0"
-  },
   "peerDependencies": {
     "hono": ">=4.* || ^5.0.0-0"
   },
   "devDependencies": {
-    "@hono/eslint-config": "^1.1.1",
     "@mdx-js/rollup": "^3.0.0",
     "@playwright/test": "^1.65.1",
     "@types/babel__generator": "7.27.0",
     "@types/babel__traverse": "7.28.0",
-    "@types/node": "^20.10.5",
-    "eslint": "^9.23.0",
-    "glob": "^10.3.10",
+    "@types/node": "^20.19.0",
+    "esbuild": "^0.28.2",
     "happy-dom": "^20.0.10",
     "hono": "^4.10.3",
     "np": "^10.2.0",
-    "prettier": "^3.1.1",
-    "publint": "^0.2.7",
-    "tsdown": "^0.20.3",
+    "publint": "^0.3.15",
     "typescript": "^5.3.3",
-    "vite": "^5.4.12",
-    "vite-tsconfig-paths": "^5.1.4",
-    "vitest": "^3.0.3"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000",
+    "vite-plus": "1.11.0"
   },
-  "packageManager": "bun@1.2.20",
+  "packageManager": "pnpm@12.6.0",
   "engines": {
     "node": ">=18.14.1"
   },

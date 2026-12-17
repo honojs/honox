@@ -17,7 +17,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'cd ../mocks && vite --port 6173 -c ./vite.config.ts',
+    command: 'cd ../mocks && vp dev --port 6173 -c ./vite.config.ts',
     port: 6173,
     reuseExistingServer: !process.env.CI,
   },

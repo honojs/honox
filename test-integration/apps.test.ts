@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+/* oxlint-disable typescript/no-explicit-any */
 import { Hono } from 'hono'
 import { poweredBy } from 'hono/powered-by'
 import { createApp } from '../src/server'

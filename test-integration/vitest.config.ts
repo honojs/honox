@@ -1,6 +1,5 @@
 import mdx from '@mdx-js/rollup'
-import tsconfigPaths from 'vite-tsconfig-paths'
-import { defineConfig } from 'vitest/config'
+import { defineConfig } from 'vite-plus/test/config'
 import path from 'path'
 import { injectImportingIslands } from '../src/vite/inject-importing-islands'
 import { islandComponents } from '../src/vite/island-components'
@@ -12,7 +11,11 @@ export default defineConfig({
   test: {
     globals: true,
   },
+  oxc: {
+    jsx: { runtime: 'automatic', importSource: 'hono/jsx', development: false },
+  },
   resolve: {
+    tsconfigPaths: true,
     alias: {
       '@': path.resolve(__dirname, '../mocks/app-alias'),
       'honox/vite': path.resolve(__dirname, '../src/vite'),
@@ -29,6 +32,5 @@ export default defineConfig({
     mdx({
       jsxImportSource: 'hono/jsx',
     }),
-    tsconfigPaths(),
   ],
 })

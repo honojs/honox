@@ -8,7 +8,7 @@ describe('Basic', () => {
 
   const app = createApp({
     root: '../mocks/api/routes',
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     ROUTES: ROUTES as any,
     init: (app) => {
       app.use('*', poweredBy())
