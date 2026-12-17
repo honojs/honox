@@ -369,4 +369,31 @@ describe('options', () => {
       })
     })
   })
+
+  describe('islandDir', () => {
+    const clientId = '/project/node_modules/honox/dist/client/client.js'
+    const getClientCode = () => fs.readFile(path.resolve(__dirname, '../client/client.ts'), 'utf8')
+    const getTransforms = (plugin: ReturnType<typeof islandComponents>) => {
+      const config = (plugin.config as Function)()
+      return [plugin, ...config.optimizeDeps.rolldownOptions.plugins].map(
+        ({ transform }) => transform as Function
+      )
+    }
+
+    it('loads islands from islandDir in the client build and in dev', async () => {
+      const code = await getClientCode()
+      for (const transform of getTransforms(islandComponents({ islandDir: '/app/xxx' }))) {
+        const res = transform(code, clientId)
+        expect(res.code).toContain(`import.meta.glob('/app/xxx/**/*.tsx')`)
+        expect(res.code).not.toContain('/app/islands/')
+      }
+    })
+
+    it('keeps the default glob without islandDir', async () => {
+      const code = await getClientCode()
+      for (const transform of getTransforms(islandComponents())) {
+        expect(transform(code, clientId)).toBeUndefined()
+      }
+    })
+  })
 })
