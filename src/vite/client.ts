@@ -1,4 +1,4 @@
-import type { Plugin } from 'vite'
+import type { Plugin, UserConfig } from 'vite'
 
 export type ClientOptions = {
   jsxImportSource?: string
@@ -12,6 +12,12 @@ const defaultOptions: Required<ClientOptions> = {
   input: ['/app/client.ts'],
 }
 
+type ConfigContext = {
+  meta?: {
+    rolldownVersion?: string
+  }
+}
+
 function client(options?: ClientOptions): Plugin {
   return {
     name: 'honox-vite-client',
@@ -21,19 +27,33 @@ function client(options?: ClientOptions): Plugin {
       }
       return false
     },
-    config: () => {
-      return {
-        build: {
-          rollupOptions: {
-            input: options?.input ?? defaultOptions.input,
-          },
-          assetsDir: options?.assetsDir ?? defaultOptions.assetsDir,
-          manifest: true,
+    config(this: ConfigContext | void) {
+      const jsxImportSource = options?.jsxImportSource ?? defaultOptions.jsxImportSource
+      const build = {
+        rollupOptions: {
+          input: options?.input ?? defaultOptions.input,
         },
-        esbuild: {
-          jsxImportSource: options?.jsxImportSource ?? defaultOptions.jsxImportSource,
-        },
+        assetsDir: options?.assetsDir ?? defaultOptions.assetsDir,
+        manifest: true,
       }
+
+      if (this?.meta?.rolldownVersion) {
+        return {
+          build,
+          oxc: {
+            jsx: {
+              importSource: jsxImportSource,
+            },
+          },
+        } as Omit<UserConfig, 'plugins'>
+      }
+
+      return {
+        build,
+        esbuild: {
+          jsxImportSource,
+        },
+      } as Omit<UserConfig, 'plugins'>
     },
   }
 }
