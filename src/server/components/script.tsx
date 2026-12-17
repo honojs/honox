@@ -1,5 +1,6 @@
 import type { Manifest } from 'vite'
 import { ensureTrailngSlash } from '../utils/path.js'
+import { warnOnce } from '../utils/warn.js'
 import { HasIslands } from './has-islands.js'
 
 type Options = {
@@ -40,11 +41,12 @@ export const Script = (options: Options): any => {
           </HasIslands>
         )
       }
-      console.warn(`[honox] <Script> did not render: "${src}" is not in the client build manifest.`)
+      warnOnce(`[honox] <Script> did not render: "${src}" is not in the client build manifest.`)
     } else {
-      console.warn(
-        '[honox] <Script> did not render: could not find /dist/.vite/manifest.json. ' +
-          'Make sure the client build runs before the server build.'
+      warnOnce(
+        '[honox] <Script> did not render: /dist/.vite/manifest.json was not found. ' +
+          'Run the client build first. ' +
+          'If you changed build.outDir, pass the manifest with the manifest prop.'
       )
     }
     return <></>

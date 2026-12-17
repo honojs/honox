@@ -15,12 +15,19 @@ describe('Script', () => {
     )
   })
 
+  it('should warn only once for the same missing entry', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    await Script({ src: '/app/once.ts', prod: true, manifest: {} }).toString()
+    await Script({ src: '/app/once.ts', prod: true, manifest: {} }).toString()
+    expect(warn).toHaveBeenCalledTimes(1)
+  })
+
   it('should warn when the manifest cannot be found', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     const html = await Script({ src: '/app/client.ts', prod: true }).toString()
     expect(html).toBe('')
     expect(warn).toHaveBeenCalledWith(
-      expect.stringContaining('could not find /dist/.vite/manifest.json')
+      expect.stringContaining('/dist/.vite/manifest.json was not found')
     )
   })
 
@@ -52,7 +59,7 @@ describe('Link', () => {
     const html = await Link({ href: '/app/style.css', prod: true })?.toString()
     expect(html).toBe('')
     expect(warn).toHaveBeenCalledWith(
-      expect.stringContaining('could not find /dist/.vite/manifest.json')
+      expect.stringContaining('/dist/.vite/manifest.json was not found')
     )
   })
 })

@@ -2,6 +2,7 @@ import type { FC } from 'hono/jsx'
 import type { JSX } from 'hono/jsx/jsx-runtime'
 import type { Manifest } from 'vite'
 import { ensureTrailngSlash } from '../utils/path.js'
+import { warnOnce } from '../utils/warn.js'
 
 type Options = { manifest?: Manifest; prod?: boolean } & JSX.IntrinsicElements['link']
 
@@ -34,13 +35,12 @@ export const Link: FC<Options> = (options) => {
 
           return <link href={assetInManifest.file} {...rest}></link>
         }
-        console.warn(
-          `[honox] <Link> did not render: "${href}" is not in the client build manifest.`
-        )
+        warnOnce(`[honox] <Link> did not render: "${href}" is not in the client build manifest.`)
       } else {
-        console.warn(
-          '[honox] <Link> did not render: could not find /dist/.vite/manifest.json. ' +
-            'Make sure the client build runs before the server build.'
+        warnOnce(
+          '[honox] <Link> did not render: /dist/.vite/manifest.json was not found. ' +
+            'Run the client build first. ' +
+            'If you changed build.outDir, pass the manifest with the manifest prop.'
         )
       }
       return <></>
