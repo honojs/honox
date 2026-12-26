@@ -982,8 +982,10 @@ export default defineConfig({
 Build command (including a client):
 
 ```sh
-vite build --mode client && vite build
+vite build
 ```
+
+(On Vite 5, run `vite build --mode client && vite build` instead.)
 
 Deploy with the following commands after the build. Ensure you have [Wrangler](https://developers.cloudflare.com/workers/wrangler/) installed:
 
@@ -1018,7 +1020,7 @@ export default defineConfig({
 Build command (including a client):
 
 ```sh
-vite build --mode client && vite build
+vite build
 ```
 
 Run the server with Bun:
