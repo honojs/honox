@@ -3,7 +3,7 @@ import type { DevServerOptions } from '@hono/vite-dev-server'
 import type { PluginOption } from 'vite'
 import path from 'path'
 import type { ClientOptions } from './client.js'
-import client from './client.js'
+import client, { clientEnvironment } from './client.js'
 import { injectImportingIslands } from './inject-importing-islands.js'
 import { islandComponents } from './island-components.js'
 import type { IslandComponentsOptions } from './island-components.js'
@@ -14,7 +14,7 @@ type Options = {
   entry?: string
   devServer?: DevServerOptions
   islandComponents?: IslandComponentsOptions
-  client?: ClientOptions
+  client?: ClientOptions | false
   external?: string[]
 }
 
@@ -55,7 +55,10 @@ function honox(options?: Options): PluginOption[] {
 
   plugins.push(injectImportingIslands())
   plugins.push(restartOnAddUnlink())
-  plugins.push(client(options?.client))
+  if (options?.client !== false) {
+    plugins.push(client(options?.client))
+    plugins.push(...clientEnvironment(options?.client))
+  }
 
   return [
     {
