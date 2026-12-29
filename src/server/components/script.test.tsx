@@ -1,9 +1,25 @@
+import { createApp } from '../with-defaults.js'
 import { Link } from './link.js'
 import { Script } from './script.js'
 
 describe('Script', () => {
   afterEach(() => {
     vi.restoreAllMocks()
+  })
+
+  it('renders the production script on pages without islands only when always is set', async () => {
+    const manifest = { 'app/client.ts': { file: 'assets/client-abc.js', src: 'app/client.ts' } }
+    const props = { src: '/app/client.ts', prod: true, manifest }
+    const app = createApp()
+    app.get('/', (c) => c.html(<Script {...props} />))
+    app.get('/always', (c) => c.html(<Script {...props} always async nonce='hono' />))
+
+    const page = await app.request('/')
+    expect(await page.text()).toBe('')
+    const always = await app.request('/always')
+    expect(await always.text()).toBe(
+      '<script type="module" async="" src="/assets/client-abc.js" nonce="hono"></script>'
+    )
   })
 
   it('should warn when the manifest has no entry for src', async () => {

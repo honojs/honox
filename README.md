@@ -319,6 +319,8 @@ export default jsxRenderer(({ children }) => {
 })
 ```
 
+In production, `<Script />` loads the client script only on pages with islands by default. If every page needs the script, for example to initialize HTMX, use `<Script src='/app/client.ts' always />`. The script path still comes from the client build manifest.
+
 **Note**: Since `<HasIslands />` can slightly affect build performance when used, it is recommended that you do not use it in the development environment, but only at build time. `<Script />` does not cause performance degradation during development, so it's better to use it.
 
 #### nonce Attribute
