@@ -6,6 +6,7 @@ import { HasIslands } from './has-islands.js'
 type Options = {
   src: string
   async?: boolean
+  always?: boolean
   prod?: boolean
   manifest?: Manifest
   nonce?: string
@@ -17,16 +18,15 @@ export const Script = (options: Options): any => {
   if (options.prod ?? import.meta.env.PROD) {
     const scriptInManifest = getManifestEntry(src, options.manifest, 'Script')
     if (scriptInManifest) {
-      return (
-        <HasIslands>
-          <script
-            type='module'
-            async={!!options.async}
-            src={`${ensureTrailngSlash(import.meta.env.BASE_URL)}${scriptInManifest.file}`}
-            nonce={options.nonce}
-          ></script>
-        </HasIslands>
+      const script = (
+        <script
+          type='module'
+          async={!!options.async}
+          src={`${ensureTrailngSlash(import.meta.env.BASE_URL)}${scriptInManifest.file}`}
+          nonce={options.nonce}
+        ></script>
       )
+      return options.always ? script : <HasIslands>{script}</HasIslands>
     }
     return <></>
   } else {
